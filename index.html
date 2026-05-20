@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Particle Swarm — Shape Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Loading overlay ── -->
+  <div id="loading">
+    <div class="loader-ring"></div>
+    <p>Initialising Swarm&hellip;</p>
+  </div>
+
+  <!-- ── WebGL canvas ── -->
+  <div id="canvas-container"></div>
+
+  <!-- ── HUD ── -->
+  <div id="hud">
+    <div id="hud-title">Particle Swarm</div>
+    <div id="hud-desc">Loading&hellip;</div>
+  </div>
+
+  <!-- ── Stats bar ── -->
+  <div id="stats-bar">
+    <div class="stat-chip">FPS <span id="stat-fps">—</span></div>
+    <div class="stat-chip">Particles <span id="stat-count">—</span></div>
+  </div>
+
+  <!-- ── Control panel ── -->
+  <aside id="panel">
+
+    <div id="panel-header">
+      <div class="icon">✦</div>
+      <h2>Swarm Controls</h2>
+    </div>
+
+    <!-- Shape selector -->
+    <div class="control-group">
+      <div class="control-label"><span class="name">Shape</span></div>
+      <div id="shape-grid">
+        <!-- Populated by ui.js -->
+      </div>
+    </div>
+
+    <!-- Morph Speed -->
+    <div class="control-group">
+      <div class="control-label">
+        <span class="name">Auto-Morph Speed</span>
+        <span class="value" id="ctrl-morph-speed-val">0.00</span>
+      </div>
+      <input type="range" id="ctrl-morph-speed" min="0.0" max="2.0" step="0.05" value="0.0" />
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Presets -->
+    <div class="control-group">
+      <div class="control-label"><span class="name">Presets</span></div>
+      <div id="presets">
+        <button class="preset-btn" data-preset="nebula">🌌 Nebula</button>
+        <button class="preset-btn" data-preset="inferno">🔥 Inferno</button>
+        <button class="preset-btn" data-preset="abyss">🌊 Abyss</button>
+        <button class="preset-btn" data-preset="crystal">💎 Crystal</button>
+        <button class="preset-btn" data-preset="morph">🔄 Morph</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Flow Speed -->
+    <div class="control-group">
+      <div class="control-label">
+        <span class="name">Flow Speed</span>
+        <span class="value" id="ctrl-speed-val">1.00</span>
+      </div>
+      <input type="range" id="ctrl-speed" min="0.05" max="3.0" step="0.05" value="1.0" />
+    </div>
+
+    <!-- Chaos -->
+    <div class="control-group">
+      <div class="control-label">
+        <span class="name">Chaos</span>
+        <span class="value" id="ctrl-chaos-val">0.80</span>
+      </div>
+      <input type="range" id="ctrl-chaos" min="0.0" max="2.0" step="0.05" value="0.8" />
+    </div>
+
+    <!-- Spread -->
+    <div class="control-group">
+      <div class="control-label">
+        <span class="name">Spread</span>
+        <span class="value" id="ctrl-spread-val">30</span>
+      </div>
+      <input type="range" id="ctrl-spread" min="5" max="60" step="1" value="30" />
+    </div>
+
+    <!-- Twist -->
+    <div class="control-group">
+      <div class="control-label">
+        <span class="name">Axial Twist</span>
+        <span class="value" id="ctrl-twist-val">1.00</span>
+      </div>
+      <input type="range" id="ctrl-twist" min="0.0" max="4.0" step="0.05" value="1.0" />
+    </div>
+
+    <!-- Glow -->
+    <div class="control-group">
+      <div class="control-label">
+        <span class="name">Glow</span>
+        <span class="value" id="ctrl-glow-val">1.00</span>
+      </div>
+      <input type="range" id="ctrl-glow" min="0.3" max="2.5" step="0.05" value="1.0" />
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Color palette -->
+    <div class="control-group">
+      <div class="control-label"><span class="name">Color Palette</span></div>
+      <div class="color-swatches">
+        <div class="swatch swatch-cosmic"  title="Cosmic"></div>
+        <div class="swatch swatch-fire"    title="Fire"></div>
+        <div class="swatch swatch-ocean"   title="Ocean"></div>
+        <div class="swatch swatch-nature"  title="Nature"></div>
+        <div class="swatch swatch-mono"    title="Mono"></div>
+      </div>
+    </div>
+
+    <!-- Toggles -->
+    <div class="toggle-row">
+      <button class="toggle-btn on" id="toggle-rotate">⟳ Auto-Rotate ON</button>
+    </div>
+
+    <!-- Footer -->
+    <div id="panel-footer">
+      Drag to orbit &nbsp;·&nbsp; Scroll to zoom<br/>
+      22 000 particles &nbsp;·&nbsp; WebGL additive blending
+    </div>
+
+  </aside>
+
+  <!-- ── Three.js + OrbitControls via CDN ── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- ── App entry point ── -->
+  <script type="module" src="ui.js"></script>
+
+</body>
+</html>
